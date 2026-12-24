@@ -28,7 +28,7 @@ COMMON_REMEDIATIONS = {
     "missing_dependency": {"description": "Add missing package to requirements.txt", "example_fix": "List package and ensure install step."},
     "pip_resolution": {"description": "Pin compatible versions", "example_fix": "Tighten ranges or --no-cache-dir."},
     "timeout": {"description": "Increase timeouts / retries", "example_fix": "Raise timeouts + exponential backoff."},
-    "permission": {"description": "Check token scopes", "example_fix": "Verify GH_FULL_PAT scopes."},
+    "permission": {"description": "Check token scopes", "example_fix": "Verify GITHUB_TOKEN permissions."},
     "missing_file": {"description": "Guard path existence", "example_fix": "Path.exists() checks."},
     "syntax": {"description": "Fix syntax", "example_fix": "Correct reported line."},
     "python_runtime": {"description": "Defensive coding", "example_fix": "Use .get() defaults."},
@@ -47,7 +47,7 @@ class FailureSolver:
         self.repo_name = repo_name
         self.profile = profile if profile is not None else {}
         self.record_error = record_error or (lambda e, c="": None)
-        self.token = os.getenv("GH_FULL_PAT") or os.getenv("GITHUB_TOKEN")
+        self.token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_FULL_PAT")
         self.headers = {"Authorization": f"token {self.token}", "Accept": "application/vnd.github+json"} if self.token else {}
 
     def _gh_get(self, url: str, params: Optional[Dict] = None) -> Tuple[int, Any]:
